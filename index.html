@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalina y Alberto — 2 de julio de 2027</title>
+  <meta name="description" content="¡Nos casamos! Acompañanos a celebrar nuestro casamiento el 2 de julio de 2027 en Finca Hacienda Campo y Olivo." />
+
+  <!-- Metaetiquetas Open Graph (vista previa en WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Katalina y Alberto — 2 de julio de 2027" />
+  <meta property="og:description" content="Tocá el sobre para abrir nuestra invitación. Finca Hacienda Campo y Olivo · Tarde noche" />
+  <meta property="og:image" content="imagenes/portada-og.jpg" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:locale:alternate" content="it_IT" />
+
+  <!-- Google Fonts: Cormorant Garamond (títulos) + Montserrat (lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. PALETA DE COLORES: MARFIL ULTRA CLARO (#FFFDF8), BEIGE (#FFF8E7), AZUL (#28397F), ROJO (#B71F30)
+       ========================================================================== */
+    :root {
+      --bg-primary: #FFFDF8;         /* Principal: Beige/marfil súper claro y luminoso */
+      --bg-secondary: #FFF8E7;       /* Secundario suave: Beige crema claro */
+      --surface-card: #FFFFFF;       /* Blanco puro cálido para tarjetas */
+      --navy: #28397F;               /* Secundario: Azul marino */
+      --navy-dark: #1C295E;          /* Azul marino profundo (hover y contraste) */
+      --crimson: #B71F30;            /* Terciario: Rojo carmesí */
+      --crimson-dark: #8F1624;       /* Rojo oscuro para sombras del lacre */
+      --forest: #14502E;             /* Verde bosque de apoyo para olivos */
+      --gold: #FEC345;               /* Dorado cálido de apoyo */
+      --text-main: #28397F;          /* Texto principal en azul marino */
+      --text-muted: #4B5682;         /* Texto secundario suave en gama azulada */
+      --border-soft: rgba(40, 57, 127, 0.14);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-soft: 0 10px 28px rgba(40, 57, 127, 0.05);
+      --transition-calm: 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      scroll-padding-top: 66px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--crimson);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       2. SELECTOR DE IDIOMA (ES / IT)
+       ========================================================================== */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(40, 57, 127, 0.05);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.7rem;
+      min-height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--navy);
+      color: var(--bg-primary);
+    }
+
+    /* ==========================================================================
+       3. PANTALLA DE ENTRADA: SOBRE DE BODA MARFIL CLARO, AZUL Y LACRE ROJO
+       ========================================================================== */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #FFFFFF 0%, #FFF8E7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #envelope-overlay.is-opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-top-lang {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+    }
+
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.85rem;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .wedding-envelope-btn {
+      position: relative;
+      width: min(88vw, 370px);
+      aspect-ratio: 1.48 / 1;
+      background-color: var(--bg-primary);
+      border: 1.5px solid rgba(40, 57, 127, 0.24);
+      border-radius: 8px;
+      box-shadow: 0 24px 55px rgba(40, 57, 127, 0.12), 0 6px 16px rgba(40, 57, 127, 0.06);
+      cursor: pointer;
+      perspective: 1200px;
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .wedding-envelope-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px rgba(40, 57, 127, 0.18);
+    }
+
+    /* Tarjeta interior que se eleva al abrir */
+    .envelope-letter {
+      position: absolute;
+      inset: 12px 16px;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--navy);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      z-index: 1;
+      box-shadow: inset 0 0 0 4px var(--surface-card), inset 0 0 0 5px var(--crimson);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .envelope-letter small {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .envelope-letter strong {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 5vw, 1.65rem);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .envelope-letter span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .envelope-pocket-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .envelope-flap-top {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      transform-origin: top center;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(40, 57, 127, 0.1));
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Sello de lacre rojo carmesí (#B71F30) con iniciales K & A */
+    .wax-seal {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #D13446 0%, var(--crimson) 68%, var(--crimson-dark) 100%);
+      box-shadow:
+        0 6px 14px rgba(143, 22, 36, 0.35),
+        inset 0 2px 4px rgba(255, 253, 248, 0.35),
+        inset 0 -3px 6px rgba(80, 10, 18, 0.4);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-primary);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 253, 248, 0.45);
+    }
+
+    .wedding-envelope-btn.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    .wedding-envelope-btn.opening .envelope-flap-top {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .wedding-envelope-btn.opening .envelope-letter {
+      transform: translateY(-30%);
+    }
+
+    .envelope-prompt {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       4. NAVEGACIÓN RÁPIDA SUPERIOR Y BOTÓN DE MÚSICA (MOBILE-FRIENDLY)
+       ========================================================================== */
+    .quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background-color: rgba(255, 253, 248, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.5rem 0.65rem;
+    }
+
+    .quick-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .quick-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .quick-nav-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav-link {
+      display: inline-block;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-nav-link:hover {
+      background-color: var(--bg-secondary);
+      color: var(--navy-dark);
+    }
+
+    .quick-nav-link.nav-cta {
+      background-color: var(--crimson);
+      color: var(--bg-primary);
+      font-weight: 600;
+    }
+
+    .quick-nav-link.nav-cta:hover {
+      background-color: var(--crimson-dark);
+      color: var(--bg-primary);
+    }
+
+    .music-toggle {
+      position: fixed;
+      bottom: max(1.15rem, env(safe-area-inset-bottom));
+      right: 1.15rem;
+      z-index: 900;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: var(--bg-primary);
+      border: 2px solid var(--bg-primary);
+      box-shadow: 0 6px 20px rgba(40, 57, 127, 0.24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.06);
+      background-color: var(--navy-dark);
+    }
+
+    .music-toggle svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================================
+       5. LAYOUT GENERAL SERENO
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.15rem;
+    }
+
+    section {
+      padding: 3.75rem 0;
+    }
+
+    @media (min-width: 640px) {
+      section {
+        padding: 4.75rem 0;
+      }
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    section.alt-bg {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-eyebrow {
+      display: block;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 6vw, 2.85rem);
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+    }
+
+    .accent-divider {
+      width: 54px;
+      height: 2px;
+      background-color: var(--crimson);
+      margin: 0 auto 2rem;
+      border-radius: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: var(--bg-primary);
+      box-shadow: 0 6px 18px rgba(40, 57, 127, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-tertiary {
+      background-color: var(--crimson);
+      color: var(--bg-primary);
+      box-shadow: 0 6px 18px rgba(183, 31, 48, 0.2);
+    }
+
+    .btn-tertiary:hover {
+      background-color: var(--crimson-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: var(--surface-card);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy);
+      color: var(--bg-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-lg {
+      width: 100%;
+      max-width: 340px;
+      min-height: 52px;
+      font-size: 0.94rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition-calm), transform var(--transition-calm);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. PORTADA LUMINOSA
+       ========================================================================== */
+    .hero {
+      min-height: 85vh;
+      min-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.75rem 1.15rem;
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 580px;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 3rem 1.35rem;
+      box-shadow: var(--shadow-soft), inset 0 0 0 6px var(--surface-card), inset 0 0 0 7.5px var(--crimson);
+    }
+
+    @media (min-width: 640px) {
+      .hero-card {
+        padding: 3.75rem 2rem;
+      }
+    }
+
+    .hero-olive-sprig {
+      width: 64px;
+      height: 28px;
+      margin: 0 auto 1rem;
+      color: var(--forest);
+    }
+
+    .hero-tagline {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-names {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 10vw, 4.85rem);
+      font-weight: 600;
+      line-height: 1.04;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-names .ampersand {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.62em;
+      color: var(--crimson);
+      margin: 0.1rem 0;
+    }
+
+    .hero-date {
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 3.8vw, 1.18rem);
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-venue {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 4.5vw, 1.5rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--crimson);
+      margin-top: 0.35rem;
+    }
+
+    /* ==========================================================================
+       7. BIENVENIDA Y TARJETAS DE INFORMACIÓN
+       ========================================================================== */
+    .welcome-text {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.85;
+      text-align: center;
+      color: var(--navy);
+      max-width: 590px;
+      margin: 0 auto;
+    }
+
+    .info-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 2.15rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 640px) {
+      .info-card {
+        padding: 2.65rem 1.85rem;
+      }
+    }
+
+    .info-card p {
+      max-width: 540px;
+      margin: 0 auto 1.5rem;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .tbd-badge {
+      display: inline-block;
+      padding: 0.36rem 1rem;
+      border-radius: 999px;
+      background-color: var(--bg-primary);
+      border: 1.5px solid var(--crimson);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 1rem;
+    }
+
+    .venue-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 5.5vw, 1.95rem);
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .venue-address {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 1.35rem;
+    }
+
+    /* Caja destacada para el aviso del colectivo */
+    .bus-notice {
+      background-color: var(--bg-primary);
+      border: 1.5px solid rgba(40, 57, 127, 0.18);
+      border-left: 4px solid var(--crimson);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.15rem;
+      max-width: 520px;
+      margin: 0 auto 1.75rem;
+      text-align: left;
+    }
+
+    .bus-notice strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 0.35rem;
+    }
+
+    .bus-notice p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--navy);
+    }
+
+    /* Frase de regalos / salud, dinero y amor */
+    .quote-phrase {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 4.8vw, 1.9rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--navy);
+      max-width: 540px;
+      margin: 0 auto 1rem;
+    }
+
+    .quote-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Espacio para incrustar Google Form */
+    .rsvp-embed-wrapper {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .rsvp-embed-placeholder {
+      background-color: var(--bg-primary);
+      border: 1px dashed var(--navy);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .contact-actions .btn {
+      width: 100%;
+      max-width: 280px;
+    }
+
+    @media (min-width: 560px) {
+      .contact-actions {
+        flex-direction: row;
+        justify-content: center;
+      }
+      .contact-actions .btn {
+        width: auto;
+      }
+    }
+
+    /* ==========================================================================
+       8. MODAL DE REFERENCIAS NO ACEPTADAS (VESTIMENTA)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background-color: rgba(28, 41, 94, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      background-color: var(--surface-card);
+      border: 2px solid var(--navy);
+      border-radius: var(--radius-lg);
+      max-width: 740px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.4rem 1.1rem;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(28, 41, 94, 0.28);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 5vw, 1.7rem);
+      font-weight: 600;
+      color: var(--crimson);
+    }
+
+    .modal-close {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--navy);
+      background: var(--bg-primary);
+      color: var(--navy);
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background-color: var(--bg-secondary);
+    }
+
+    .gallery-caption {
+      padding: 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       9. PIE DE PÁGINA Y PREFERS-REDUCED-MOTION
+       ========================================================================== */
+    footer {
+      text-align: center;
+      padding: 2.75rem 1.25rem 5rem;
+      font-size: 0.86rem;
+      color: var(--bg-primary);
+      background-color: var(--navy);
+    }
+
+    footer .footer-names {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--bg-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    footer p {
+      opacity: 0.92;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="envelope-locked">
+
+  <!-- ========================================================================
+       1. PANTALLA DE ENTRADA: SOBRE DE BODA MARFIL CLARO, AZUL Y LACRE ROJO
+       ======================================================================== -->
+  <div id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Invitación de boda de Katalina y Alberto">
+    <div class="envelope-top-lang">
+      <div class="lang-switcher" role="group" aria-label="Seleccionar idioma / Seleziona lingua">
+        <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+      </div>
+    </div>
+
+    <div class="envelope-stage">
+      <button type="button" id="open-envelope-btn" class="wedding-envelope-btn" aria-label="Tocá el sobre para abrirlo">
+
+        <!-- Tarjeta nupcial interior -->
+        <div class="envelope-letter">
+          <small data-i18n="hero_tagline">¡Nos casamos!</small>
+          <strong>Katalina &amp; Alberto</strong>
+          <span data-i18n="date_short">2 de julio de 2027</span>
+        </div>
+
+        <!-- Cuerpo y solapas inferiores del sobre en marfil claro (#FFFDF8) y beige (#FFF8E7) -->
+        <svg class="envelope-pocket-svg" viewBox="0 0 370 250" aria-hidden="true">
+          <polygon points="0,0 185,135 0,250" fill="#FFF8E7" stroke="#28397F" stroke-opacity="0.2" stroke-width="1"/>
+          <polygon points="370,0 185,135 370,250" fill="#FFF8E7" stroke="#28397F" stroke-opacity="0.2" stroke-width="1"/>
+          <polygon points="0,250 185,122 370,250" fill="#FFFDF8" stroke="#28397F" stroke-opacity="0.28" stroke-width="1.2"/>
+          <polyline points="18,246 185,132 352,246" fill="none" stroke="#28397F" stroke-width="1" opacity="0.4"/>
+          <!-- Ramitas de olivo en verde bosque (#14502E) -->
+          <g transform="translate(185, 218)" stroke="#14502E" stroke-width="1.3" fill="none" opacity="0.85">
+            <path d="M-38,4 Q-18,-4 0,0 Q18,-4 38,4"/>
+            <ellipse cx="-24" cy="-3" rx="5" ry="2.2" transform="rotate(-20 -24 -3)" fill="#14502E"/>
+            <ellipse cx="-12" cy="4" rx="5" ry="2.2" transform="rotate(20 -12 4)" fill="#14502E"/>
+            <ellipse cx="12" cy="4" rx="5" ry="2.2" transform="rotate(-20 12 4)" fill="#14502E"/>
+            <ellipse cx="24" cy="-3" rx="5" ry="2.2" transform="rotate(20 24 -3)" fill="#14502E"/>
+            <circle cx="0" cy="-1" r="2" fill="#B71F30" stroke="none"/>
+          </g>
+        </svg>
+
+        <!-- Solapa superior de cierre -->
+        <svg class="envelope-flap-top" viewBox="0 0 370 250" aria-hidden="true">
+          <polygon points="0,0 370,0 185,142" fill="#FFFFFF" stroke="#28397F" stroke-opacity="0.3" stroke-width="1.2"/>
+          <polyline points="14,4 185,132 356,4" fill="none" stroke="#B71F30" stroke-width="1.1" opacity="0.6"/>
+        </svg>
+
+        <!-- Sello de lacre rojo (#B71F30) -->
+        <div class="wax-seal" aria-hidden="true">K&amp;A</div>
+      </button>
+
+      <p class="envelope-prompt" data-i18n="envelope_prompt">Tocá el sobre para abrirlo</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. AUDIO DE FONDO Y BOTÓN FLOTANTE DE MÚSICA
+       ======================================================================== -->
+  <audio id="bg-music" src="Venerus - Il tuo cane (Official Video).mp3" loop preload="none"></audio>
+
+  <button type="button" id="music-toggle-btn" class="music-toggle" aria-label="Activar o silenciar música" aria-pressed="false" title="Música de fondo">
+    <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+    <svg id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+  </button>
+
+  <!-- Barra de navegación rápida + Selector ES / IT -->
+  <nav class="quick-nav" aria-label="Navegación rápida">
+    <div class="quick-nav-inner">
+      <ul class="quick-nav-list">
+        <li><a href="#itinerario" class="quick-nav-link" data-i18n="nav_schedule">Itinerario</a></li>
+        <li><a href="#ubicacion" class="quick-nav-link" data-i18n="nav_location">Cómo llegar</a></li>
+        <li><a href="#vestimenta" class="quick-nav-link" data-i18n="nav_dresscode">Vestimenta</a></li>
+        <li><a href="#rsvp" class="quick-nav-link nav-cta" data-i18n="nav_rsvp">Confirmar</a></li>
+      </ul>
+
+      <div class="lang-switcher" role="group" aria-label="Cambiar idioma / Cambia lingua">
+        <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         3. PORTADA SERENA (MARFIL CLARO, AZUL Y ROJO)
+         ====================================================================== -->
+    <header class="hero">
+      <div class="hero-card reveal">
+        <!-- Rama de olivo -->
+        <svg class="hero-olive-sprig" viewBox="0 0 80 32" aria-hidden="true">
+          <path d="M8,22 Q40,10 72,22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="22" cy="14" rx="6" ry="2.6" transform="rotate(-22 22 14)" fill="currentColor"/>
+          <ellipse cx="34" cy="21" rx="6" ry="2.6" transform="rotate(20 34 21)" fill="currentColor"/>
+          <ellipse cx="46" cy="12" rx="6" ry="2.6" transform="rotate(-18 46 12)" fill="currentColor"/>
+          <ellipse cx="58" cy="20" rx="6" ry="2.6" transform="rotate(22 58 20)" fill="currentColor"/>
+        </svg>
+
+        <p class="hero-tagline" data-i18n="hero_tagline">¡Nos casamos!</p>
+        <h1 class="hero-names">
+          Katalina
+          <span class="ampersand">&amp;</span>
+          Alberto
+        </h1>
+
+        <div class="accent-divider"></div>
+
+        <p class="hero-date" data-i18n="hero_date">2 de julio de 2027 · Tarde noche</p>
+        <p class="hero-venue">Finca Hacienda Campo y Olivo</p>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         4. BIENVENIDA TRANQUILA
+         ====================================================================== -->
+    <section id="bienvenida">
+      <div class="container reveal">
+        <span class="section-eyebrow" data-i18n="welcome_eyebrow">Sin apuros</span>
+        <h2 class="section-title" data-i18n="welcome_title">Queremos compartir este día con vos</h2>
+        <div class="accent-divider"></div>
+        <p class="welcome-text" data-i18n="welcome_body">
+          Nos hace mucha ilusión juntarnos con las personas que queremos para celebrar tranquilamente, comer rico, charlar y disfrutar sin relojes. Acá te dejamos lo importante para organizarte con calma.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ITINERARIO DEL DÍA (A CONFIRMAR)
+         ====================================================================== -->
+    <section id="itinerario" class="alt-bg">
+      <div class="container reveal">
+        <span class="section-eyebrow" data-i18n="sched_eyebrow">Horarios</span>
+        <h2 class="section-title" data-i18n="sched_title">Itinerario del día</h2>
+        <div class="info-card">
+          <span class="tbd-badge" data-i18n="sched_badge">A confirmar</span>
+          <p style="margin-bottom: 0;" data-i18n="sched_body">
+            La idea es arrancar a la tarde noche. Más cerca de la fecha vamos a compartir los horarios detallados de cada momento, así que por ahora solo reservate el día.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. UBICACIÓN Y AVISO DE COLECTIVO
+         ====================================================================== -->
+    <section id="ubicacion">
+      <div class="container reveal">
+        <span class="section-eyebrow" data-i18n="loc_eyebrow">Dónde nos vemos</span>
+        <h2 class="section-title" data-i18n="loc_title">Ubicación y traslado</h2>
+        <div class="info-card">
+          <h3 class="venue-name">Finca Hacienda Campo y Olivo</h3>
+          <p class="venue-address">Carretera de Madrid, M-311, Km 11,050, 28370, Madrid, España</p>
+
+          <div class="bus-notice">
+            <strong data-i18n="bus_title">Sobre el traslado en colectivo</strong>
+            <p data-i18n="bus_body">
+              Estamos gestionando un colectivo para ir y volver sin que tengas que manejar. Para poder organizarlo bien, necesitamos saber quién lo necesitaría: por favor indicalo cuando completes el formulario de asistencia.
+            </p>
+          </div>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Finca+Hacienda+Campo+y+Olivo+Carretera+de+Madrid+M-311+Km+11+050+28370"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            data-i18n="loc_btn"
+          >
+            Ver ubicación en Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CÓDIGO DE VESTIMENTA (SOLO LO QUE NO ESTÁ ACEPTADO)
+         ====================================================================== -->
+    <section id="vestimenta" class="alt-bg">
+      <div class="container reveal">
+        <span class="section-eyebrow" data-i18n="dress_eyebrow">Vestimenta</span>
+        <h2 class="section-title" data-i18n="dress_title">Vení como te sientas cómodo</h2>
+        <div class="info-card">
+          <p data-i18n="dress_body">
+            No tenemos código de vestimenta estricto: la idea es que vengas cómodo y a gusto para disfrutar toda la noche. Eso sí, dejamos algunas referencias visuales de lo que NO está aceptado.
+          </p>
+
+          <button type="button" id="open-dresscode-modal" class="btn btn-outline" data-i18n="dress_btn">
+            Ver referencias no aceptadas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. SALUD, DINERO Y AMOR
+         ====================================================================== -->
+    <section id="regalos">
+      <div class="container reveal">
+        <span class="section-eyebrow" data-i18n="gift_eyebrow">Un detalle</span>
+        <div class="info-card">
+          <p class="quote-phrase" data-i18n="gift_quote">
+            «Tres cosas hay en la vida: salud, dinero y amor. Afortunadamente nos sobran salud y amor…»
+          </p>
+          <p class="quote-sub" data-i18n="gift_sub">
+            Tu compañía es lo más importante para nosotros, pero si igual querés darnos una mano con la tercera, te lo agradecemos de corazón.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. CONFIRMACIÓN DE ASISTENCIA (ANTES DEL 2 DE FEBRERO)
+         ====================================================================== -->
+    <section id="rsvp" class="alt-bg">
+      <div class="container reveal">
+        <span class="section-eyebrow">RSVP</span>
+        <h2 class="section-title" data-i18n="rsvp_title">Confirmá tu asistencia</h2>
+        <div class="info-card">
+          <p data-i18n="rsvp_body">
+            Para poder organizar el catering y el colectivo con tranquilidad, te pedimos que completes el formulario antes del 2 de febrero.
+          </p>
+
+          <a href="[URL_DE_TU_GOOGLE_FORM]" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary btn-lg" data-i18n="rsvp_btn">
+            Completar formulario
+          </a>
+
+          <div class="rsvp-embed-wrapper">
+            <div class="rsvp-embed-placeholder">
+              <!--
+                CUANDO CREES TU GOOGLE FORM:
+                1. En Google Forms pulsá "Enviar" -> icono "< >" (Insertar HTML) y copiá la URL del src.
+                2. Borrá este <div class="rsvp-embed-placeholder">...</div>
+                3. Descomentá el <iframe> de abajo y pegá esa URL:
+
+                <iframe
+                  src="[URL_EMBEBIDA_DE_GOOGLE_FORM]"
+                  width="100%"
+                  height="720"
+                  frameborder="0"
+                  marginheight="0"
+                  marginwidth="0"
+                  title="Formulario de confirmación de asistencia"
+                  loading="lazy">
+                  Cargando formulario…
+                </iframe>
+              -->
+              <p style="margin: 0;" data-i18n="rsvp_embed_note">Espacio preparado para incrustar acá directamente tu Google Form mediante &lt;iframe&gt; cuando lo crees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. CONTACTO DIRECTO CON LOS NOVIOS (WHATSAPP SIN NÚMEROS EN TEXTO PLANO)
+         ====================================================================== -->
+    <section id="contacto">
+      <div class="container reveal">
+        <span class="section-eyebrow" data-i18n="contact_eyebrow">¿Alguna duda?</span>
+        <h2 class="section-title" data-i18n="contact_title">Escribinos</h2>
+        <div class="info-card">
+          <p data-i18n="contact_body">
+            Si tenés cualquier pregunta o nos querés comentar algo directamente, mandanos un mensaje por WhatsApp:
+          </p>
+
+          <div class="contact-actions">
+            <a
+              id="wa-katalina"
+              href="https://wa.me/34673149162?text=Hola%20Katalina%2C%20te%20escribo%20por%20el%20casamiento"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              data-i18n="contact_btn_1"
+            >
+              WhatsApp de Katalina
+            </a>
+
+            <a
+              id="wa-alberto"
+              href="https://wa.me/+34608471136?text=Hola%20Alberto%2C%20te%20escribo%20por%20el%20casamiento"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              data-i18n="contact_btn_2"
+            >
+              WhatsApp de Alberto
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="footer-names">Katalina &amp; Alberto</p>
+    <p data-i18n="footer_sub">2 de julio de 2027 · Finca Hacienda Campo y Olivo</p>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL: REFERENCIAS NO ACEPTADAS (Carpeta imagenes/)
+       ======================================================================== -->
+  <div id="dresscode-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-dresscode-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-dresscode-title" class="modal-title" data-i18n="modal_title">Referencias NO aceptadas</h3>
+        <button type="button" id="close-dresscode-modal" class="modal-close" aria-label="Cerrar galería">&times;</button>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <img src="imagenes/Homer-boda.jpeg" alt="Vestido de novia blanco con velo y liga" loading="lazy" />
+          <figcaption class="gallery-caption" data-i18n="gal_1">Ir de blanco novia con velo (ni aunque te quede así de bien)</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="imagenes/vestido-rojo.jpeg" alt="Vestido rojo ajustado de caricatura" loading="lazy" />
+          <figcaption class="gallery-caption" data-i18n="gal_2">Intentar robarle el protagonismo a la novia</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="imagenes/barbiero.jpeg" alt="Traje estampado barroco completo" loading="lazy" />
+          <figcaption class="gallery-caption" data-i18n="gal_3">Camuflarse con el empapelado de la finca</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO (Bilingüe ES-AR / IT, Sobre, Audio, Scroll Reveal y Modal)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* Números de WhatsApp (cámbialos por los reales con código de país, sin +) */
+      const PHONE_KATALINA = '34673149162';
+      const PHONE_ALBERTO  = '34608471136';
+
+      /* ----------------------------------------------------------------------
+         DICCIONARIO DE TRADUCCIONES: ESPAÑOL ARGENTINO (es) E ITALIANO (it)
+         ---------------------------------------------------------------------- */
+      const TRANSLATIONS = {
+        es: {
+          page_title: 'Katalina y Alberto — 2 de julio de 2027',
+          envelope_prompt: 'Tocá el sobre para abrirlo',
+          date_short: '2 de julio de 2027',
+          nav_schedule: 'Itinerario',
+          nav_location: 'Cómo llegar',
+          nav_dresscode: 'Vestimenta',
+          nav_rsvp: 'Confirmar',
+          hero_tagline: '¡Nos casamos!',
+          hero_date: '2 de julio de 2027 · Tarde noche',
+          welcome_eyebrow: 'Sin apuros',
+          welcome_title: 'Queremos compartir este día con vos',
+          welcome_body: 'Nos hace mucha ilusión juntarnos con las personas que queremos para celebrar tranquilamente, comer rico, charlar y disfrutar sin relojes. Acá te dejamos lo importante para organizarte con calma.',
+          sched_eyebrow: 'Horarios',
+          sched_title: 'Itinerario del día',
+          sched_badge: 'A confirmar',
+          sched_body: 'La idea es arrancar alrededor de las 18:30 hs para aprovechar el atardecer. Más cerca de la fecha vamos a compartir los horarios detallados de cada momento, así que por ahora solo reservate el día.',
+          loc_eyebrow: 'Dónde nos vemos',
+          loc_title: 'Ubicación y traslado',
+          bus_title: 'Sobre el traslado en colectivo',
+          bus_body: 'Estamos gestionando un colectivo para ir y volver sin que tengas que manejar. Para poder organizarlo bien, necesitamos saber quién lo necesitaría: por favor indicalo cuando completes el formulario de asistencia.',
+          loc_btn: 'Ver ubicación en Google Maps',
+          dress_eyebrow: 'Vestimenta',
+          dress_title: 'Vení como te sientas cómodo',
+          dress_body: 'No tenemos código de vestimenta estricto: la idea es que vengas cómodo y a gusto para disfrutar toda la noche. Eso sí, dejamos algunas referencias visuales de lo que NO está aceptado.',
+          dress_btn: 'Ver referencias no aceptadas',
+          gift_eyebrow: 'Un detalle',
+          gift_quote: '«Tres cosas hay en la vida: salud, dinero y amor. Afortunadamente nos sobran salud y amor…»',
+          gift_sub: 'Tu compañía es lo más importante para nosotros, pero si igual querés darnos una mano con la tercera, te lo agradecemos de corazón.',
+          rsvp_title: 'Confirmá tu asistencia',
+          rsvp_body: 'Para poder organizar el catering y el colectivo con tranquilidad, te pedimos que completes el formulario antes del 2 de febrero.',
+          rsvp_btn: 'Completar formulario',
+          rsvp_embed_note: 'Espacio preparado para incrustar acá directamente tu Google Form mediante <iframe> cuando lo crees.',
+          contact_eyebrow: '¿Alguna duda?',
+          contact_title: 'Escribinos',
+          contact_body: 'Si tenés cualquier pregunta o nos querés comentar algo directamente, mandanos un mensaje por WhatsApp:',
+          contact_btn_1: 'WhatsApp de Katalina',
+          contact_btn_2: 'WhatsApp de Alberto',
+          wa_msg_1: 'Hola Katalina, te escribo por el casamiento',
+          wa_msg_2: 'Hola Alberto, te escribo por el casamiento',
+          footer_sub: '2 de julio de 2027 · Finca Hacienda Campo y Olivo',
+          modal_title: 'Referencias NO aceptadas',
+          gal_1: 'Ir de blanco novia con velo (ni aunque te quede así de bien)',
+          gal_2: 'Intentar robarle el protagonismo a la novia',
+          gal_3: 'Camuflarse con el empapelado de la finca'
+        },
+        it: {
+          page_title: 'Katalina e Alberto — 2 luglio 2027',
+          envelope_prompt: 'Tocca la busta per aprirla',
+          date_short: '2 luglio 2027',
+          nav_schedule: 'Programma',
+          nav_location: 'Come arrivare',
+          nav_dresscode: 'Dress Code',
+          nav_rsvp: 'Conferma',
+          hero_tagline: 'Ci sposiamo!',
+          hero_date: '2 luglio 2027 · pomeriggio / sera',
+          welcome_eyebrow: 'Senza fretta',
+          welcome_title: 'Vogliamo condividere questo giorno con te',
+          welcome_body: 'Siamo felici di ritrovarci con le persone a cui vogliamo bene per festeggiare con calma, mangiare bene, chiacchierare e goderci il momento senza guardare l’orologio. Qui trovi le informazioni essenziali per organizzarti con tranquillità.',
+          sched_eyebrow: 'Orari',
+          sched_title: 'Programma della giornata',
+          sched_badge: 'Da confermare',
+          sched_body: 'L’idea è iniziare di pomeriggio per goderci il tramonto. Più vicino alla data condivideremo gli orari dettagliati dei vari momenti: per ora ti chiediamo solo di tenerti libero quel giorno.',
+          loc_eyebrow: 'Dove ci vediamo',
+          loc_title: 'Location e trasferimenti',
+          bus_title: 'Servizio pullman / navetta',
+          bus_body: 'Stiamo organizzando un pullman per l’andata e il ritorno così non dovrai guidare. Per organizzarlo al meglio abbiamo bisogno di sapere chi ne avrebbe bisogno: segnalalo nel modulo di conferma.',
+          loc_btn: 'Apri posizione su Google Maps',
+          dress_eyebrow: 'Abbigliamento',
+          dress_title: 'Vieni come ti senti più a tuo agio',
+          dress_body: 'Non abbiamo un dress code rigido: l’importante è che tu stia comodo per goderti tutta la serata. Ti lasciamo però qualche esempio di ciò che NON è ammesso.',
+          dress_btn: 'Vedi riferimenti non ammessi',
+          gift_eyebrow: 'Un pensiero',
+          gift_quote: '«Tre cose contano nella vita: salute, denaro e amore. Fortunatamente di salute e amore ne abbiamo in abbondanza…»',
+          gift_sub: 'La tua presenza è il regalo più importante, ma se vuoi comunque darci una mano con la terza, te ne saremo grati con tutto il cuore.',
+          rsvp_title: 'Conferma la tua presenza',
+          rsvp_body: 'Per organizzare al meglio il catering e il pullman, ti chiediamo di compilare il modulo entro il 2 febbraio.',
+          rsvp_btn: 'Compila il modulo',
+          rsvp_embed_note: 'Spazio predisposto per incorporare direttamente il tuo Google Form tramite <iframe> una volta creato.',
+          contact_eyebrow: 'Qualche dubbio?',
+          contact_title: 'Scrivici',
+          contact_body: 'Per qualsiasi domanda o se vuoi dirci qualcosa direttamente, mandaci un messaggio su WhatsApp:',
+          contact_btn_1: 'WhatsApp di Katalina',
+          contact_btn_2: 'WhatsApp di Alberto',
+          wa_msg_1: 'Ciao Katalina, ti scrivo per il matrimonio',
+          wa_msg_2: 'Ciao Alberto, ti scrivo per il matrimonio',
+          footer_sub: '2 luglio 2027 · Finca Hacienda Campo y Olivo',
+          modal_title: 'Riferimenti NON ammessi',
+          gal_1: 'Vestirsi da sposa con il velo (nemmeno se ti sta così bene)',
+          gal_2: 'Provare a rubare la scena alla sposa',
+          gal_3: 'Mimetizzarsi con la carta da parati della tenuta'
+        }
+      };
+
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const waKatLink = document.getElementById('wa-katalina');
+      const waAlbLink = document.getElementById('wa-alberto');
+
+      function applyLanguage(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.es;
+        document.documentElement.lang = lang === 'it' ? 'it' : 'es-AR';
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        waKatLink.href = `https://wa.me/${PHONE_KATALINA}?text=${encodeURIComponent(dict.wa_msg_1)}`;
+        waAlbLink.href = `https://wa.me/${PHONE_ALBERTO}?text=${encodeURIComponent(dict.wa_msg_2)}`;
+
+        langButtons.forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang') === lang;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+
+        try {
+          localStorage.setItem('wedding_lang', lang);
+        } catch (e) {}
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      let initialLang = 'es';
+      try {
+        const saved = localStorage.getItem('wedding_lang');
+        if (saved === 'es' || saved === 'it') {
+          initialLang = saved;
+        } else if (navigator.language && navigator.language.toLowerCase().startsWith('it')) {
+          initialLang = 'it';
+        }
+      } catch (e) {}
+      applyLanguage(initialLang);
+
+      /* ----------------------------------------------------------------------
+         1. SOBRE DE BODA Y MÚSICA
+         ---------------------------------------------------------------------- */
+      const overlay = document.getElementById('envelope-overlay');
+      const openBtn = document.getElementById('open-envelope-btn');
+      const audio = document.getElementById('bg-music');
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const iconOn = document.getElementById('icon-sound-on');
+      const iconOff = document.getElementById('icon-sound-off');
+
+      audio.volume = 0.25;
+
+      function updateMusicUI(isPlaying) {
+        musicBtn.setAttribute('aria-pressed', String(isPlaying));
+        iconOn.style.display = isPlaying ? 'block' : 'none';
+        iconOff.style.display = isPlaying ? 'none' : 'block';
+      }
+
+      function tryPlayAudio() {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => updateMusicUI(true))
+            .catch(() => updateMusicUI(false));
+        }
+      }
+
+      openBtn.addEventListener('click', () => {
+        openBtn.classList.add('opening');
+        tryPlayAudio();
+
+        setTimeout(() => {
+          overlay.classList.add('is-opened');
+          document.body.classList.remove('envelope-locked');
+          initScrollReveal();
+        }, 900);
+      });
+
+      musicBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          tryPlayAudio();
+        } else {
+          audio.pause();
+          updateMusicUI(false);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         2. SCROLL REVEAL SERENO
+         ---------------------------------------------------------------------- */
+      function initScrollReveal() {
+        const revealEls = document.querySelectorAll('.reveal');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      /* ----------------------------------------------------------------------
+         3. MODAL DE REFERENCIAS NO ACEPTADAS
+         ---------------------------------------------------------------------- */
+      const modal = document.getElementById('dresscode-modal');
+      const openModalBtn = document.getElementById('open-dresscode-modal');
+      const closeModalBtn = document.getElementById('close-dresscode-modal');
+
+      openModalBtn.addEventListener('click', () => {
+        modal.classList.add('is-open');
+        closeModalBtn.focus();
+      });
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        openModalBtn.focus();
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    });
+  </script>
+</body>
+</html>
