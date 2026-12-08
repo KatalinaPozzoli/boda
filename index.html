@@ -422,7 +422,9 @@
             alt="Homer con vestido blanco"
             loading="lazy"
           />
-          <figcaption data-i18n="cap_1">Blanco nupcial (reservado)</figcaption>
+          <figcaption>
+            <span class="modal-fig-title" data-i18n="cap_1">Blanco nupcial (reservado)</span>
+          </figcaption>
         </figure>
         <figure class="modal-figure">
           <img
@@ -431,19 +433,29 @@
             alt="Vestido rojo llamativo"
             loading="lazy"
           />
-          <figcaption data-i18n="cap_2">Demasiado drama</figcaption>
+           <figcaption>
+            <span class="modal-fig-title" data-i18n="cap_2">Demasiado drama</span>
+            <span class="modal-fig-desc" data-i18n="cap_2_desc">
+              Vestido rojo si se puede, solo no como la imagen. Unica excepcion: si te llamas Matteo Guaita, todo bien.
+            </span>
+          </figcaption>
         </figure>
         <figure class="modal-figure">
           <img
-            src="imagenes/barbiero.jpg"
-            onerror="this.onerror=null; this.src='imagenes/barbiero.jpeg';"
+            id="modal-third-img"
+            src="imagenes/lavarse.png"
             alt="Look informal extremo"
             loading="lazy"
           />
-          <figcaption data-i18n="cap_3">Modo siesta total</figcaption>
+          <figcaption>
+            <span class="modal-fig-title" data-i18n="cap_3">Look no me baño hace un año</span>
+            <span class="modal-fig-desc" data-i18n="cap_3_desc">
+              Un mínimo de higiene se pide. Prohibido traer ideas neoliberales y fascistas.
+            </span>
+          </figcaption>
         </figure>
       </div>
-
+  
       <div class="modal-footer-actions">
         <button
           type="button"
@@ -453,6 +465,7 @@
         >
           Cerrar
         </button>
+      </div>
       </div>
     </div>
   </div>

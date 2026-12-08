@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
       welcome_eyebrow: 'La boda',
       welcome_title: 'Queremos compartirlo con vos',
       welcome_body:
-        'Mucho más que una fiesta, soñamos con tener cerca a las personas que más queremos para celebrar tranquilas, comer rico, charlar y disfrutar sin relojes. Acá te dejamos lo importante para que te organices con tiempo.',
+        'Mucho más que una fiesta, soñamos con tener cerca a las personas que más queremos para celebrar tranquilas, comer rico, charlar y disfrutar juntes. Acá te dejamos lo importante para que te organices con tiempo.',
 
       info_eyebrow: 'Dónde y cómo',
       info_title: 'Info relevante',
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dress_eyebrow: 'Vestimenta',
       dress_title: 'Vení con ganas de perrear',
       dress_body:
-        'No tenemos un tipo de vestimenta estricto; la idea es que vengas con lo que te sientas más a gusto y cómoda para disfrutar toda la noche. Eso sí, dejamos algunas referencias visuales de lo que NO está aceptado (jaja).',
+        'No tenemos un tipo de vestimenta estricto; la idea es que vengas con lo que te sientas más a gusto y cómoda para disfrutar toda la noche. Eso sí, dejamos algunas referencias visuales de lo que NO está aceptado.',
       dress_btn: 'Referencias visuales',
 
       rsvp_eyebrow: 'Confirmar',
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
       wa_katita: 'WhatsApp de Katita',
 
       gift_note:
-        'Dicen que en la vida hay tres cosas importantes: <strong>amor, salud y dinero</strong>. Afortunadamente estamos sanas y nos amamos mucho… pero si nos querés dar una mano con la tercera, te lo vamos a agradecer de corazón.',
+        'Dicen que en la vida hay tres cosas importantes: <strong>amor, salud y dinero</strong>. Afortunadamente estamos sanos y nos amamos mucho… pero si nos querés dar una mano con la tercera, te lo vamos a agradecer un montón.',
 
       footer_eyebrow: '¡Nos vemos pronto!',
       footer_meta: '2 de julio de 2027 · Por el atardecer · Finca Hacienda Campo y Olivo',
@@ -78,9 +78,11 @@ document.addEventListener('DOMContentLoaded', () => {
       modal_close_aria: 'Cerrar galería',
       modal_close_btn: 'Cerrar',
       modal_desc: 'Básicamente todo vale, salvo caer así:',
-      cap_1: 'Blanco nupcial (reservado)',
+      cap_1: 'Blanco nupcial (reservado 💅)',
       cap_2: 'Demasiado drama',
-      cap_3: 'Modo siesta total',
+      cap_2_desc: 'Vestido rojo si se puede, solo no como la imagen. Unica excepcion: si te llamas Matteo Guaita, todo bien.',
+      cap_3: 'Look no me baño hace un año',
+      cap_3_desc: 'Un mínimo de higiene se pide. Prohibido traer ideas neoliberales y fascistas.',
     },
     it: {
       envelope_aria: 'Apri l’invito',
@@ -157,16 +159,19 @@ document.addEventListener('DOMContentLoaded', () => {
       modal_close_aria: 'Chiudi galleria',
       modal_close_btn: 'Chiudi',
       modal_desc: 'Vale praticamente tutto, tranne presentarsi così:',
-      cap_1: 'Bianco sposa (riservato)',
+      cap_1: 'Bianco sposa (riservato 💅)',
       cap_2: 'Troppo dramma',
+      cap_2_desc: 'Il vestito rosso si può mettere, basta che non sia come nella foto. Unica eccezione: se ti chiami Matteo Guaita',
       cap_3: 'Modalità pisolino totale',
+      cap_3_desc: 'Troppo impegnativo: non serve venire vestiti come la tappezzeria di un salotto.',
     },
   };
 
   /* ========================================================================
-     2. CAMBIO DE IDIOMA + MEME DE HORARIOS
+     2. CAMBIO DE IDIOMA + MEME DE HORARIOS + IMAGEN MODAL
      ======================================================================== */
   const memeImg = document.getElementById('meme-horarios-img');
+  const modalThirdImg = document.getElementById('modal-third-img');
 
   function updateMemeImage(lang) {
     if (!memeImg) return;
@@ -183,6 +188,23 @@ document.addEventListener('DOMContentLoaded', () => {
     memeImg.src = base + exts[0];
   }
 
+  function updateModalThirdImage(lang) {
+    if (!modalThirdImg) return;
+    if (lang === 'it') {
+      modalThirdImg.onerror = () => {
+        modalThirdImg.onerror = null;
+        modalThirdImg.src = 'imagenes/barbiero.jpeg';
+      };
+      modalThirdImg.src = 'imagenes/barbiero.jpg';
+    } else {
+      modalThirdImg.onerror = () => {
+        modalThirdImg.onerror = null;
+        modalThirdImg.src = 'imagenes/lavarse.jpg';
+      };
+      modalThirdImg.src = 'imagenes/lavarse.png';
+    }
+  }
+
   function applyLanguage(lang) {
     const dict = translations[lang] || translations.es;
     document.documentElement.lang = lang;
@@ -190,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (!dict[key]) return;
+      if (dict[key] === undefined) return;
       if (key === 'hero_cta') {
         const span = el.querySelector('span:first-child');
         if (span) span.textContent = dict[key];
@@ -211,6 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateMemeImage(lang);
+    updateModalThirdImage(lang);
   }
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {

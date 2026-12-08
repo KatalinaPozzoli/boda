@@ -790,7 +790,6 @@ a {
 }
 
 .modal-figure img {
-  width: 100%;
   height: auto;
   max-height: 320px;
   object-fit: contain;
@@ -799,11 +798,29 @@ a {
 }
 
 .modal-figure figcaption {
-  font-size: 0.85rem;
-  font-weight: 600;
   padding-top: 0.65rem;
   color: var(--text-main);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.modal-fig-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.modal-fig-desc {
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.modal-fig-desc:empty {
+  display: none;
 }
 
 .modal-footer-actions {
